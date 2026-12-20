@@ -43,7 +43,7 @@ Checked on: 2026-10-27
 - Arbeitnow promo link at the end of description: 490 of 490. Strip it before skill or language matching.
 - Empty job_types: 60 of 490. Treat as unknown, not as a category.
 - Same company and title posted in several cities: 12 ads spread over 57 postings. Counting rule decided in ADR-001.
-- Tech roles: roughly TODO of 20 sampled titles are tech jobs.
+- Tech roles: 133 of 490 postings (about 27%) pass the title filter from ADR-001.
 
 ## Terms I must follow
 
