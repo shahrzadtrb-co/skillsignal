@@ -18,6 +18,16 @@ class Listing(BaseModel):
     job_types: list[str]
     
     
+def validate_all(jobs: list[dict]) -> tuple[list[Listing], list[dict]]:
+    """Validate every job; return the good listings and the failures."""
+    valid = []
+    failed = []
+    for job in jobs:
+        try:
+            valid.append(Listing.model_validate(job))
+        except ValidationError as error:
+            failed.append({"slug": job.get("slug"), "error": str(error)})
+    return valid, failed
 
 
 if __name__ == "__main__":
@@ -26,19 +36,21 @@ if __name__ == "__main__":
 
     jobs = load_run(latest_run("data/raw"))
 
-    #validate the raw data from api file in case of corrupted data in api
-    listing = Listing.model_validate(jobs[0])
-    #catching
-    print(listing.title, listing.created_at)
+    # validate every job: good ones in valid, broken ones in failed
+    valid, failed = validate_all(jobs)
+    print(len(valid), "valid,", len(failed), "failed, out of", len(jobs))
 
-     # copy the first job so jobs[0] stays unchanged
+    # show the first 3 failures, if there are any
+    for item in failed[:3]:
+        print(item["slug"], item["error"])
+
+    # copy the first job so jobs[0] stays unchanged
     broken = dict(jobs[0])
-     # remove title to fake a broken API response
+    # remove title to fake a broken API response
     del broken["title"]
 
     # validating broken data should fail
     try:
-
         Listing.model_validate(broken)
     # catch the error and show which field failed
     except ValidationError as error:
