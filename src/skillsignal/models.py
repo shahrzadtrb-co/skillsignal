@@ -43,18 +43,3 @@ if __name__ == "__main__":
     # show the first 3 failures, if there are any
     for item in failed[:3]:
         print(item["slug"], item["error"])
-
-    # copy the first job so jobs[0] stays unchanged
-    broken = dict(jobs[0])
-    # remove title to fake a broken API response
-    del broken["title"]
-
-    # validating broken data should fail
-    try:
-        Listing.model_validate(broken)
-    # catch the error and show which field failed
-    except ValidationError as error:
-        print(error)
-
-
-   
