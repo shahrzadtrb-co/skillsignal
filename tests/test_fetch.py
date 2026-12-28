@@ -28,4 +28,4 @@ def test_fetch_page_returns_data(monkeypatch):
     result = fetch_page(1)
 
     # check: fetch_page returns the same dict that the fake sent
-    assert result == {"data": ["wrong"]}
+    assert result == {"data": []}
