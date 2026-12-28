@@ -1,5 +1,7 @@
 # SkillSignal
 
+[![CI](https://github.com/shahrzadtrb-co/skillsignal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shahrzadtrb-co/skillsignal/actions/workflows/ci.yml)
+
 SkillSignal collects job postings from Arbeitnow and measures which skills tech jobs ask for. It is for early-career developers who want to know what jobs in their target role really require.
 
 The main question: **how well does an LLM find skills in job ads, compared with a simple regex?** Both will be scored on the same hand-labelled ads.
@@ -53,13 +55,13 @@ pytest -q
 
 ## Roadmap
 
-| Milestone | Result | Status |
-| --- | --- | --- |
-| M1 | Validated fetch, tests and CI | In progress |
-| M2 | Postings in PostgreSQL, no duplicates | Planned |
-| M3 | Regex skill baseline with precision, recall and F1 | Planned |
-| M4 | LLM and regex compared on the same held-out ads | Planned |
-| M5 | API with key, one chart, version 0.1 | Planned |
+| Milestone | Result                                             | Status      |
+| --------- | -------------------------------------------------- | ----------- |
+| M1        | Validated fetch, tests and CI                      | In progress |
+| M2        | Postings in PostgreSQL, no duplicates              | Planned     |
+| M3        | Regex skill baseline with precision, recall and F1 | Planned     |
+| M4        | LLM and regex compared on the same held-out ads    | Planned     |
+| M5        | API with key, one chart, version 0.1               | Planned     |
 
 ## Project docs
 
