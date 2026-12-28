@@ -55,13 +55,13 @@ pytest -q
 
 ## Roadmap
 
-| Milestone | Result                                             | Status      |
-| --------- | -------------------------------------------------- | ----------- |
-| M1        | Validated fetch, tests and CI                      | In progress |
-| M2        | Postings in PostgreSQL, no duplicates              | Planned     |
-| M3        | Regex skill baseline with precision, recall and F1 | Planned     |
-| M4        | LLM and regex compared on the same held-out ads    | Planned     |
-| M5        | API with key, one chart, version 0.1               | Planned     |
+| Milestone | Result                                             | Status  |
+| --------- | -------------------------------------------------- | ------- |
+| M1        | Validated fetch, tests and CI                      | Done    |
+| M2        | Postings in PostgreSQL, no duplicates              | Planned |
+| M3        | Regex skill baseline with precision, recall and F1 | Planned |
+| M4        | LLM and regex compared on the same held-out ads    | Planned |
+| M5        | API with key, one chart, version 0.1               | Planned |
 
 ## Project docs
 
